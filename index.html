@@ -348,7 +348,7 @@ function build(){pos=0;shown=false;oxRes=null;oxScore=[0,0];
  if(mode==='ox'){order=shuffle(OX.map((c,i)=>i).filter(i=>inU(OX[i][0])));}
  render();}
 function flip(){shown=!shown;document.getElementById('cd')?.classList.toggle('on',shown)}
-function mark(i,ok){ok?known.add(i):known.delete(i);ls.set('hk_known',[...known]);pos++;shown=false;refresh();render()}
+function mark(i,ok){ok?known.add(i):known.delete(i);ls.set('hk_known',[...known]);if(!ok)order.splice(Math.min(pos+4,order.length),0,i);pos++;shown=false;refresh();render()}
 function render(){
  if(mode==='note'){const ks=Object.keys(U).filter(inU);view.innerHTML=`<div class="notes">${ks.map(k=>`<div class="note"><h3>${k} ${esc(U[k])}</h3><ul>${N[k].map(x=>`<li>${x}</li>`).join('')}</ul><button class="b sm" data-go="${k}"><i data-lucide="layers"></i>この単元を練習</button></div>`).join('')}</div>`;
   view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{unit=b.dataset.go;ls.set('hk_unit',unit);refresh();setMode('card');scrollTo({top:0,behavior:'smooth'})});icons();return;}
