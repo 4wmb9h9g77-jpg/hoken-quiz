@@ -1,5 +1,5 @@
 // 保健 一問一答: 一度開けば、次からはキャッシュから読み込む（オフラインでも動く）
-const V='hoken-v2';
+const V='hoken-v3';
 const CORE=['./','./index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
