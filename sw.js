@@ -1,0 +1,15 @@
+// 保健 一問一答: 一度開けば、次からはキャッシュから読み込む（オフラインでも動く）
+const V='hoken-v1';
+const CORE=['./','./index.html'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  const r=e.request;if(r.method!=='GET')return;
+  const u=new URL(r.url);
+  // フォントは一度取ったら変わらないのでキャッシュ優先
+  if(u.hostname==='fonts.gstatic.com'){e.respondWith(caches.open(V).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{c.put(r,res.clone());return res}))));return}
+  // ページとフォントCSSはキャッシュをすぐ返し、裏で新しい版に更新する
+  if(u.origin===location.origin||u.hostname==='fonts.googleapis.com'){
+    e.respondWith(caches.open(V).then(c=>c.match(r).then(m=>{const f=fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}).catch(()=>m);return m||f})));
+  }
+});

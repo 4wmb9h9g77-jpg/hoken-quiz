@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17694a">
+<meta name="robots" content="noindex">
+<title>保健 期末一問一答</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday (study)
+   IDEA a ring-bound flashcard deck from the 保健 notebook, rebuilt with clean component styling
+   PICTURE one big card that flips over in 3D, question on the front, answer on the back
+   COLOUR white ground, deep notebook green field, coral accent for answers
+   TYPE Zen Kaku Gothic New 900 display + 500 text
+   LAYOUT green band: title left, progress ring right, mode switch and unit rail under it; card centred below; phone keeps the action bar pinned to the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1310);--ink:light-dark(#0f1f19,#e7f1ec);--soft:light-dark(#5b6b64,#9fb3aa);--g:light-dark(#17694a,#1b7653);--gd:light-dark(#0f5138,#145c40);--g2:light-dark(#e8f4ee,#14231c);--line:light-dark(#dbe6e0,#26372f);--c:light-dark(#d9432a,#ff7a5c);--c2:light-dark(#fdeee9,#2d1914);--card:light-dark(#ffffff,#131d18);--ok:light-dark(#17694a,#4cc28d);--ring:light-dark(rgba(23,105,74,.35),rgba(76,194,141,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:500;overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ring)}
+svg.lucide{width:18px;height:18px;stroke-width:2.2;flex:none}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto}
+header.band{background:var(--g);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,3.5vw,40px));padding-bottom:18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+h1{font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+.nw{display:inline-block}
+.sub{margin:0;opacity:.85;font-size:15px}
+.ring{position:relative;width:92px;height:92px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:900;font-size:22px;line-height:1}
+.ring small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:3px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--gd);border-radius:12px;padding:4px;margin-top:18px;max-width:520px}
+.seg button{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:#fff;border-radius:9px;min-height:40px;font-weight:700;font-size:15px;cursor:pointer;opacity:.85}
+.seg button[aria-selected=true]{background:#fff;color:var(--g);opacity:1;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:14px;padding-bottom:6px;scrollbar-width:thin}
+.chip{scroll-snap-align:start;flex:none;position:relative;overflow:hidden;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:10px;padding:7px 12px 9px;text-align:left;cursor:pointer;min-width:118px}
+.chip span{display:block;font-size:12px;opacity:.8}
+.chip strong{display:block;font-size:14px;font-weight:700;white-space:nowrap}
+.chip i{position:absolute;left:0;bottom:0;height:3px;background:rgba(255,255,255,.75)}
+.chip[aria-pressed=true]{background:#fff;color:var(--g);border-color:#fff}
+.chip[aria-pressed=true] i{background:var(--c)}
+main.band{padding-block:22px 40px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-bottom:8px}
+.bar{height:6px;background:var(--g2);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.scene{perspective:1400px;animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.flip{display:grid;transition:transform .5s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;cursor:pointer;border-radius:18px}
+.flip.on{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1.5px solid var(--line);border-radius:18px;min-height:320px;padding:34px clamp(20px,4vw,44px) 26px;display:flex;flex-direction:column;gap:16px;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 16px -8px rgba(0,0,0,.12)}
+.face::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;border-radius:18px 18px 0 0;background:repeating-linear-gradient(90deg,transparent 0 22px,var(--line) 22px 30px)}
+.back{transform:rotateY(180deg);background:linear-gradient(var(--c2),var(--card) 60%)}
+.tagrow{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.unit{font-size:13px;color:var(--g);font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ok);background:var(--g2);border-radius:999px;padding:2px 9px}
+.badge svg.lucide{width:14px;height:14px}
+.q{font-size:clamp(20px,2.7vw,24px);line-height:1.55;font-weight:700;margin:auto 0}
+.qs{font-size:15px;color:var(--soft);line-height:1.5}
+.a{font-size:clamp(22px,3vw,30px);color:var(--c);font-weight:900;line-height:1.4;margin:auto 0}
+.a.long{font-size:18px;font-weight:700;line-height:1.75}
+.hint{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:14px}
+.btns{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:14px}
+.b{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;border-radius:12px;min-height:50px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;transition:background .15s,border-color .15s}
+.b:hover{border-color:var(--g);background:var(--g2)}
+.b.ok{background:var(--g);border-color:var(--g);color:#fff}
+.b.ok:hover{background:var(--gd)}
+.b.ng{border-color:var(--c);color:var(--c)}
+.b.ng:hover{background:var(--c2)}
+.b.sm{min-height:36px;font-size:14px;font-weight:500;padding:0 12px}
+.b.warn{border-color:var(--c);color:var(--c)}
+.opts{display:flex;gap:10px 16px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--soft);align-items:center}
+.sw{display:flex;gap:8px;align-items:center;cursor:pointer}
+.sw input{appearance:none;width:36px;height:20px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw input:checked{background:var(--g)}
+.sw input:checked::after{transform:translateX(16px)}
+.keys{margin-left:auto;font-size:13px}
+kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ox button{font-size:34px;font-weight:900;min-height:72px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;transition:transform .1s,border-color .15s}
+.ox button:hover{border-color:var(--g)}
+.ox button:active{transform:scale(.97)}
+.face.y{border-color:var(--ok)}.face.n{border-color:var(--c)}
+.res{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px}
+.res svg.lucide{width:26px;height:26px}
+.res.y{color:var(--ok)}.res.n{color:var(--c)}
+.exp{font-size:17px;font-weight:700;line-height:1.7}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.note{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);display:flex;flex-direction:column}
+.note h3{margin:0 0 8px;font-size:17px;color:var(--g);font-weight:900}
+.note ul{margin:0 0 12px;padding-left:1.2em}.note li{margin:3px 0}
+.note b{color:var(--c)}
+.note .b{margin-top:auto;align-self:flex-start}
+.done{text-align:center;align-items:center;justify-content:center}
+.done .big{font-size:52px;font-weight:900;color:var(--g);line-height:1.1}
+footer{color:var(--soft);font-size:13px;text-align:center;padding-block:0 32px}
+@media(max-width:600px){.ring{width:74px;height:74px}.ring b{font-size:18px}.seg button{font-size:14px;gap:4px}.keys{display:none}.face{min-height:280px}.btns .b{padding:0 6px;gap:4px;font-size:15px}.btns .b svg.lucide{width:16px;height:16px}
+ .btns{position:sticky;bottom:0;background:var(--bg);margin-inline:-4px;padding:10px 4px calc(10px + env(safe-area-inset-bottom,0px));z-index:2}}
+@media(prefers-reduced-motion:reduce){.flip,.bar i,.scene{transition:none;animation:none}.flip.on{transform:none}.flip.on .front{visibility:hidden}.back{transform:none}.flip:not(.on) .back{visibility:hidden}}
+</style>
+
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="top"><div><h1><span class="nw">保健 2学期期末</span> <span class="nw">一問一答</span></h1><p class="sub">範囲：3章7〜10・4章1〜8（Driveの問題編・解答編から作成）</p></div>
+<div class="ring" id="ring"></div></div>
+<div class="seg" role="tablist">
+<button role="tab" data-m="card" aria-selected="true"><i data-lucide="layers"></i>一問一答</button>
+<button role="tab" data-m="ox" aria-selected="false"><i data-lucide="circle-check-big"></i>○×</button>
+<button role="tab" data-m="note" aria-selected="false"><i data-lucide="book-open"></i>要点</button>
+</div>
+<div class="rail" id="chips"></div>
+</div></header>
+
+<main class="band"><div class="wrap" id="view"></div></main>
+<footer class="band">「覚えた」はこのブラウザに保存されます。</footer>
+
+<script>
+{
+const U={"3-7":"高齢社会に対応した取り組み","3-8":"働くことと健康","3-9":"労働災害の防止","3-10":"働く人の健康づくり","4-1":"大気汚染と健康","4-2":"水質汚濁・土壌汚染と健康","4-3":"健康被害を防ぐ環境対策","4-4":"環境衛生に関わる活動","4-5":"食品の安全性と健康","4-6":"食品の安全性を確保する取り組み","4-7":"保健制度とその活用","4-8":"医療制度とその活用"};
+// [unit, question, answer, long?]
+const C=[
+["3-7","高齢化率が何％を超えると「高齢化社会」？","7％"],
+["3-7","高齢化率が何％を超えると「高齢社会」？","14％"],
+["3-7","高齢化率が何％を超えると「超高齢社会」？","21％"],
+["3-7","高齢夫婦のみや1人暮らし高齢者の世帯が増えた背景にある家族の変化は？","核家族化"],
+["3-7","病気や障害がないことだけでなく、自分らしく生きられるかという視点を何という？","生活の質（QOL）"],
+["3-7","障害や介護が必要になっても、早い時期から活用して生活の質を保つものは？","リハビリテーション"],
+["3-7","介護が必要な状態にならないよう支援することを何という？","介護予防"],
+["3-7","住み慣れた地域で自立した生活が送れるような体制を何という？","地域包括ケアシステム"],
+["3-7","介護保険制度で、家族がいなくても経済的に苦しくても利用できるようになったものは？","介護サービス"],
+["3-7","介護保険制度は、どんな変化に伴って整えられた？","介護に対するニーズの増大や、家族の形態の変化",1],
+["3-7","心身の状態や生活状況を把握し、適切な介護サービスが受けられるよう支援する仕組みは？","ケアマネジメント"],
+["3-7","高齢者の健康課題に保健・医療・福祉の連携が必要な理由は？","高齢になると体・生活・介護など複合化した悩みを抱えやすく、状態の変化に応じて適切な人や機関が切れ目なく対応する体制が必要だから",1],
+["3-8","働くことで支えられる基本的なものは？（〇〇〇など基本的な生活）","衣食住"],
+["3-8","労働者自身が始業・終業の時刻を決められる制度は？","フレックスタイム制"],
+["3-8","インターネットを活用した在宅勤務などの働き方を何という？","テレワーク"],
+["3-8","在宅勤務のよいところは？","通勤時間が減り自由時間が増える。育児や介護をする人も仕事を続けやすい",1],
+["3-8","フレックスタイム制のよいところは？","都合に合わせて始業・終業時刻を決められ、仕事と私生活のバランスがとりやすい",1],
+["3-8","労働者の高齢化で生じる課題は？","病気を抱えた労働者の治療と仕事の両立",1],
+["3-8","労働時間・休憩・休日など労働条件の最低基準を定めた法律は？","労働基準法"],
+["3-8","働き方の変化に伴う、働く人の大きな健康問題を2つ","生活習慣病、メンタルヘルス不調"],
+["3-8","働き方の変化で生活習慣病が増えた理由は？","働く人の高齢化に加え、デスクワークが増え身体活動量が減って肥満が進むため",1],
+["3-8","精神疾患や自殺だけでなく、ストレスや強い悩み・不安など幅広く含むものは？","メンタルヘルス不調"],
+["3-9","仕事や通勤途中の事故などが原因で負傷・病気・死亡することを何という？","労働災害"],
+["3-9","仕事に特有な環境条件や作業方法によって起こる疾病は？","職業病"],
+["3-9","騒音による難聴・暑熱による熱中症は何的要因？","物理的要因"],
+["3-9","ウイルス等による感染症は何的要因？","生物学的要因"],
+["3-9","ストレスによる精神疾患は何的要因？","心理社会的要因"],
+["3-9","アスベストによる肺がんの要因は？","化学物質"],
+["3-9","長時間労働が主な原因で、脳や心臓の疾患を発症して死亡することは？","過労死"],
+["3-9","労働者に専門的な立場から助言・指導を行う医師は？","産業医"],
+["3-9","機械や用具の点検など、安全に関係することを管理する人は？","安全管理者"],
+["3-9","労働災害で被害を受けた労働者や家族を保護する制度は？","労働者災害補償保険（労災保険）※パート・アルバイトも対象"],
+["3-9","長時間労働による死亡を防ぐため、労働時間についてどんな対策がある？","時間外労働（残業）に法律で上限を設けて規制している",1],
+["3-9","作業環境を定期的に測定し、施設や設備を改善することを何管理という？","作業環境管理"],
+["3-9","作業時間や作業手順を適切に定めることを何管理という？","作業管理"],
+["3-9","健康診断の結果をもとに業務変更などで疾病予防に役立てることを何管理という？","健康管理"],
+["3-9","すべての労働者に定期的に行う健康診断は？","一般健康診断"],
+["3-9","有害な作業に就く人に、特別な項目を調べる健康診断は？","特殊健康診断"],
+["3-9","作業環境管理・作業管理・健康管理と、労働者自身が学ぶもの（3管理＋1）は？","労働衛生教育"],
+["3-10","「快適職場の形成」で求められるのは？","温度・湿度や休憩室などのハード面と、ハラスメント対策など心理的・制度的なソフト面の対策",1],
+["3-10","質問票でストレスへの気づきを促し、職場環境の改善にもつなげる制度は？","ストレスチェック制度"],
+["3-10","ストレスチェック制度の主な目的は？","労働者がメンタルヘルス不調になることを未然に防ぐこと"],
+["3-10","心の健康づくりのことを何という？","メンタルヘルスケア"],
+["3-10","心の健康問題で休んだ労働者への支援として行われるのは？","スムーズな職場復帰の支援"],
+["3-10","健康に働くための日常生活を4つ","適度な運動、バランスのとれた食事、十分な睡眠、余暇を有意義に過ごす",1],
+["3-10","余暇を有意義に過ごすことが大切な理由は？","心身の健康を保ち、家族・友人・地域とのつながりを維持できる。退職後の健康にもよい影響があり、生活の質を高める",1],
+["3-10","仕事と仕事以外の生活との調和を何という？","ワーク・ライフ・バランス"],
+["3-10","ワーク・ライフ・バランスのため、会社に求められることは？","休暇をとりやすい職場づくり（計画的に余暇を確保するなど）",1],
+["3-10","ワーク・ライフ・バランスのため、労働者自身に大切なことは？","余暇の時間を積極的に確保し、活用する姿勢をもつこと",1],
+["3-10","職場の健康づくりの具体例を3つ","スポーツイベント、ウォーキング対抗戦、社員食堂のヘルシーメニュー、ストレッチ教室、昼寝スペース、休憩室の設置 などから3つ",1],
+["4-1","1952年にイギリスで起きた大気汚染事件は？","ロンドンスモッグ事件"],
+["4-1","石油コンビナートの硫黄酸化物で気管支喘息が多発した公害は？","四日市喘息"],
+["4-1","四日市喘息が起きた時代は？","高度経済成長期（第二次世界大戦後）"],
+["4-1","住宅の建材・接着剤・塗料から出る化学物質で、目や喉の刺激、頭痛などが起こるのは？","シックハウス症候群"],
+["4-1","地球温暖化の主な原因は？","二酸化炭素などの温室効果ガスの増加"],
+["4-1","地球温暖化で懸念される健康影響を2つ","熱中症の増加、感染症の流行地域の拡大"],
+["4-1","硫黄酸化物や窒素酸化物が雨に溶け込んで降ってくるものは？","酸性雨"],
+["4-1","紫外線を浴びすぎると起こる目の病気は？","白内障（皮膚がんも）"],
+["4-1","紫外線は体内で何をつくるのに必要？","ビタミンD"],
+["4-1","紫外線を吸収している大気の層は？それを壊したのは？","オゾン層／フロン類"],
+["4-1","主な大気汚染物質5つ（表の語群）","一酸化炭素・二酸化硫黄・二酸化窒素・光化学オキシダント・浮遊粒子状物質"],
+["4-2","メチル水銀による公害病は？","水俣病"],
+["4-2","有害物質が食物連鎖の過程で濃縮されることを何という？","生物濃縮"],
+["4-2","水域で窒素やリンなどの栄養塩類が増えることを何という？","富栄養化"],
+["4-2","富栄養化の原因は？","生活排水が適切に処理されずに河川などに流されること",1],
+["4-2","富栄養化で起こる現象は？","アオコや赤潮、悪臭、魚類の大量死"],
+["4-2","カドミウムが原因で、骨がもろくなる公害病は？","イタイイタイ病"],
+["4-2","イタイイタイ病の川と原因は？","神通川／上流の鉱山から流れたカドミウム"],
+["4-2","イタイイタイ病の健康被害は？","腎臓障害が起こり、骨がもろくなる"],
+["4-2","土壌汚染はどんな汚染と密接に関わっている？","大気汚染・水質汚濁"],
+["4-2","工場跡地での土壌汚染の原因物質を2つ","六価クロム、トリクロロエチレン"],
+["4-2","東日本大震災の原発事故後、放射性物質による土壌汚染に行われた措置は？","除染"],
+["4-3","環境を守るための基本的な法律は？","環境基本法"],
+["4-3","望ましい環境の基準を何という？","環境基準"],
+["4-3","汚染物質の排出を個別の法律で規制する基準は？","排出基準"],
+["4-3","大規模開発の環境への影響を事前に評価する制度は？","環境アセスメント制度"],
+["4-3","エコマークが示すのは？","環境への負荷が少なく、環境改善に役立つ製品"],
+["4-3","エコマークは何的な手法？／レジ袋有料化は？","情報的な手法／経済的な手法"],
+["4-3","産業廃棄物は日本全体で年間どれくらい出る？","数億トン"],
+["4-3","産業廃棄物は誰が責任をもって処理する？","出した事業者"],
+["4-3","アスベストが原因の健康被害は？","肺がん、中皮腫"],
+["4-3","四大公害病を4つ","水俣病・新潟水俣病・四日市喘息・イタイイタイ病"],
+["4-3","新たな環境汚染の課題を「化学物質」「地球温暖化」「感染症」を使って説明","シックハウス症候群など生活で使う多様な化学物質による健康影響や、温室効果ガスによる地球温暖化が気候変動・豪雨災害につながり、感染症の流行地域を広げる可能性",1],
+["4-4","塩素消毒の際に、水源が汚れていると生成する有毒物質は？","トリハロメタン"],
+["4-4","水源の水をきれいにして各家庭に送るための施設は？","浄水場"],
+["4-4","トイレ・炊事・洗濯・風呂などから出る排水をまとめて何という？","生活排水"],
+["4-4","下水道がない地域で各家庭に設置するものは？","合併処理浄化槽"],
+["4-4","日本の上水道の普及率は？","ほぼ100％"],
+["4-4","家庭から出るごみを何という？誰が処理の責任を負う？","一般廃棄物／市区町村"],
+["4-4","日本人は1人1日約何kgのごみを出す？","約1kg"],
+["4-4","リサイクルできないごみの約何割が焼却されている？","約8割"],
+["4-4","ごみを出さないようにすること（詰め替え製品を買うなど）は？","リデュース"],
+["4-4","不要になったものを繰り返し使うことは？","リユース"],
+["4-4","食べ残しや未使用食品、期限切れで捨てられる食品を何という？","食品ロス"],
+["4-4","マイクロプラスチックとは？","環境中で細かくなった5mm以下のプラスチックや、化粧品のマイクロビーズなど。海洋生態系に影響",1],
+["4-4","循環型社会づくりのために私たちができることは？","ライフスタイルを見直し、リデュース・リユース・リサイクルの3Rを皆で進める",1],
+["4-5","食中毒の主な原因物質を3つ","細菌・ウイルス・自然毒・化学物質・寄生虫 から3つ"],
+["4-5","毒素型の細菌を2つ","ブドウ球菌、ボツリヌス菌"],
+["4-5","感染型の細菌を3つ","サルモネラ属菌、腸管出血性大腸菌、カンピロバクター"],
+["4-5","食中毒の発生件数が最も多い原因食品は？","魚介類"],
+["4-5","食中毒の症状は？","嘔吐、腹痛、下痢、発熱など"],
+["4-5","日本で重い被害が出た食中毒の例を2つ","粉ミルクへのヒ素混入（乳幼児1万人以上）、生の牛肉料理による腸管出血性大腸菌",1],
+["4-5","食品の摂取による過剰な免疫反応で起こる健康障害は？","食物アレルギー"],
+["4-5","農薬の使用基準を設定する省庁は？","農林水産省"],
+["4-5","食品添加物の使用を許可する省庁は？","厚生労働省"],
+["4-5","輸入食品が検疫で厳しく管理される理由は？","日本で禁止されている食品添加物や、基準を超えた農薬が含まれている場合があるから",1],
+["4-6","食品の安全を守る取り組みの基本となる法律は？","食品安全基本法"],
+["4-6","食品の安全を守る取り組みの中心となる機関は？","食品安全委員会（内閣府に設置）"],
+["4-6","食べることによる健康への影響を科学的に評価することは？","リスク評価（食品安全委員会）"],
+["4-6","評価結果を受けて厚労省・農水省・消費者庁が基準やルールを決めることは？","リスク管理"],
+["4-6","消費者や生産者も参加して広く意見交換することは？","リスクコミュニケーション"],
+["4-6","保健所の食品衛生監視員がしていることは？","飲食店や工場に立ち入り衛生管理を監視・指導する。売られている食品を検査し、食品衛生法の基準が守られているか確認する",1],
+["4-6","検疫所の食品衛生監視員がしていることは？","輸入食品が日本の基準に合っているか審査・検査し、問題のある食品を国内に流通させない",1],
+["4-6","危害要因分析重要管理点と呼ばれる衛生管理の手法は？","HACCP（ハサップ）"],
+["4-6","食品の表示を定めている法律は？","食品表示法（栄養成分表示も義務）"],
+["4-6","食品をより安全にするための5つの鍵","清潔に保つ／生と加熱済みを分ける／よく加熱する／安全な温度に保つ／安全な水と原材料を使う",1],
+["4-7","国や地方自治体が公共の責任で人々の健康を支える活動を何という？","保健行政"],
+["4-7","保健行政が必要な理由は？","予防接種やがん検診など、個人では行うのが難しいこともあるから",1],
+["4-7","母子・高齢者・自営業者・専業主婦などが対象の保健行政は？","一般保健行政"],
+["4-7","職場の生活・雇用労働者が対象の保健行政は？","産業保健行政"],
+["4-7","学校生活が対象の保健行政は？","学校保健行政"],
+["4-7","公害対策や環境保全が対象の保健行政は？","環境保健行政"],
+["4-7","予防接種や健康的な生活習慣は何次予防？","一次予防"],
+["4-7","健康診査で早期発見・治療は何次予防？","二次予防"],
+["4-7","リハビリテーションで機能回復・社会復帰は何次予防？","三次予防"],
+["4-7","市町村に置かれ、健診や健康教育など身近なサービスをするのは？","保健センター"],
+["4-7","主に都道府県に置かれ、飲食店の監視や感染症対策をするのは？","保健所"],
+["4-7","保健師などの専門職が心身の疑問や不安に対応するサービスは？","健康相談"],
+["4-7","健康情報を活用する上で大切なことは？","行政機関が発信するような信頼できる情報をもとに、保健サービスを知って適切に活用すること",1],
+["4-8","医療保険の仕組みは？","国民があらかじめ保険料を出し合って蓄え、かかった医療費の多くをそこから支払う",1],
+["4-8","日本で国民皆保険が実現したのは何年？","1961年"],
+["4-8","医療機関の窓口で一部負担で済むために提示するものは？","保険証"],
+["4-8","病床が20床以上の医療機関は？","病院"],
+["4-8","病床が19床以下、または病床がない医療機関は？","診療所"],
+["4-8","高度・先進医療を提供する病院は？","特定機能病院"],
+["4-8","かかりつけ医の支援や救急医療など、地域医療の中核を担う病院は？","地域医療支援病院"],
+["4-8","かかりつけ医の別の呼び名は？","家庭医"],
+["4-8","かかりつけ医の役割は？","日常的な病気を診察し、必要に応じて他の病院へ紹介。地域で個人や家庭の健康相談・健康管理を担う",1],
+["4-8","別の医療機関の医師に意見を求めることは？","セカンド・オピニオン"],
+["4-8","十分な説明を受けて理解し、患者が同意して初めて治療ができるという考え方は？","インフォームド・コンセント"],
+["4-8","医師に希望を正確に伝えるためにどうする？","自覚症状（いつから・どこに・どんな）、病歴、飲んでいる薬、不安などを事前にメモしておく",1]
+];
+// [unit, statement, correct(true=○), explanation]
+const OX=[
+["3-7","多くの人は、介護が必要になったら家族による介護を期待できる。",false,"家族形態の変化で期待しにくくなった"],
+["3-7","日本の高齢化率は今後減少すると予測されている。",false,"今後もさらに増加する"],
+["3-7","介護保険制度は高齢者の暮らしや健康を支えるための制度である。",true,""],
+["3-7","経済的に苦しいと介護サービスを利用できない。",false,"介護保険で誰でも利用できる"],
+["3-7","高齢者人口が増えると、心身機能が低下した人の絶対数も増える。",true,""],
+["3-9","作業の量ややり方、作業姿勢が関係する負傷もある。",true,""],
+["3-9","最近のパソコンは性能がよいので、作業環境や姿勢に配慮しなくてよい。",false,""],
+["3-9","特殊健康診断はすべての労働者を対象に行われる。",false,"有害な作業に就く人が対象。全員は一般健康診断"],
+["3-9","労働災害に備えて労災保険制度がある。",true,""],
+["3-9","労災保険制度にはパートやアルバイトは含まれない。",false,"含まれる"],
+["3-10","働く人の安全や健康の確保は、企業経営にとって大切ではない。",false,""],
+["3-10","健康づくりに積極的に取り組む企業はなかなか増えない。",false,""],
+["3-10","余暇を確保し活用することは生活の質を高める。",true,""],
+["3-10","日本の有給休暇取得日数は諸外国と比べて多い。",false,"少ない"],
+["3-10","健康管理を経営的視点で戦略的に行う企業を国は表彰している。",true,"健康経営"],
+["4-2","水質汚濁防止法などの規制で、産業排水による水質汚濁は改善された。",true,""],
+["4-2","生活排水が処理されずに流されると、アオコや赤潮が発生することがある。",true,""],
+["4-2","トリクロロエチレンはごみ処理施設などから排出される物質である。",false,"工場跡地などの土壌汚染の原因物質"],
+["4-2","カドミウムで骨がもろくなる健康被害を水俣病という。",false,"イタイイタイ病"],
+["4-2","土壌汚染の発生には、大気汚染や水質汚濁は関連していない。",false,"密接に関わる"],
+["4-3","大気が基準値を超えそうな場合、注意報や警報が出される。",true,""],
+["4-3","日本で1年間に生じる産業廃棄物は数万トンである。",false,"数億トン"],
+["4-3","環境アセスメント制度は環境基本法に基づいて行われる。",false,"環境影響評価法に基づく"],
+["4-3","レジ袋の有料化は経済的な手法である。",true,""],
+["4-3","ボタン電池は無水銀化が進められている。",true,""],
+["4-4","一般廃棄物の処理の責任を負うのは各市町村である。",true,""],
+["4-4","詰め替え製品を買うなどしてごみを出さないようにすることをリサイクルという。",false,"リデュース"],
+["4-4","リユースとは、不要になったものを繰り返し再使用することである。",true,""],
+["4-4","ごみの分別に協力することでリデュースが進んでいる。",false,"分別で進むのはリサイクル（解答の書き方が揺れているので注意）"],
+["4-4","リサイクルできないごみは、安全に焼却処理や埋立処分されている。",true,""],
+["4-6","保健所の食品衛生監視員は、食品安全基本法の基準が守られているか検査している。",false,"食品衛生法"],
+["4-6","食品安全委員会は厚生労働省に設置されている。",false,"内閣府に設置され、他の機関から独立"],
+["4-6","HACCPは危害要因分析重要管理点とも呼ばれる。",true,""],
+["4-6","食品表示法では栄養成分の表示も義務づけられている。",true,""],
+["4-6","食品衛生監視員は保健所と検疫所の2カ所に配置されている。",true,""],
+["4-8","医療保険の財源は、被保険者が払う保険料だけである。",false,"税金（公費）なども入る"],
+["4-8","医療保険は日本の社会保険制度の1つである。",true,""],
+["4-8","民間の医療保険には加入が義務づけられている。",false,"任意"],
+["4-8","保険証を出せないと、一度全額自己負担になる。",true,""],
+["4-8","日本は1961年に国民皆保険を実現した。",true,""]
+];
+const N={
+"3-7":["高齢化率：<b>7%</b>超＝高齢化社会、<b>14%</b>超＝高齢社会、<b>21%</b>超＝超高齢社会","平均寿命がのび、核家族化で高齢夫婦のみ・1人暮らし世帯が増加","病気がないことだけでなく<b>生活の質（QOL）</b>を高める視点。リハビリテーションを早くから活用","<b>介護保険制度</b>：社会全体で支え合う。<b>介護予防</b>と<b>地域包括ケアシステム</b>を目指す","<b>ケアマネジメント</b>：本人の心身・生活状況をふまえて適切なサービスへつなぐ","保健・医療・福祉の連携が必要（悩みが複合化、切れ目ない対応）"],
+"3-8":["働くこと＝衣食住など生活を支え、人間関係・生きがい・生活の質につながる","機械化・自動化で肉体労働↓、デスクワーク・交替制勤務↑","テレワーク（在宅勤務）・<b>フレックスタイム制</b>など働き方の多様化","労働者の高齢化 → 治療と仕事の両立が課題","<b>労働基準法</b>：労働条件の最低基準","大きな健康問題：<b>生活習慣病</b>（身体活動量↓→肥満）と<b>メンタルヘルス不調</b>"],
+"3-9":["<b>労働災害</b>：仕事・通勤途中の事故などでの負傷・病気・死亡。<b>職業病</b>は作業特有の疾病","要因：物理的（騒音・暑熱）／生物学的（ウイルス）／心理社会的（ストレス）／化学物質（アスベスト）","死亡者数は減少。ただしストレス・過重労働による精神疾患や自殺は増加","<b>過労死</b>対策：残業時間に法律で上限","労働衛生の3管理：<b>作業環境管理・作業管理・健康管理</b>＋労働衛生教育","<b>一般健康診断</b>は全員、<b>特殊健康診断</b>は有害業務の人","産業医・安全管理者・衛生管理者を置く。<b>労災保険</b>はパート・アルバイトも対象"],
+"3-10":["職場の健康づくり：スポーツイベント、ヘルシーメニュー、ストレッチ教室など","<b>快適職場</b>：ハード面（温湿度・休憩室）＋ソフト面（ハラスメント対策）","<b>ストレスチェック制度</b>：質問票で気づき→対処を支援、職場改善→メンタルヘルス不調を予防","メンタルヘルスケア、専門医療機関との連携、職場復帰支援","健康に働く：運動・食事・睡眠・余暇","<b>ワーク・ライフ・バランス</b>：会社は休暇をとりやすく、本人は余暇を積極的に確保。日本の有休取得は少ない"],
+"4-1":["<b>ロンドンスモッグ事件</b>（1952年）、日本では高度経済成長期の<b>四日市喘息</b>（硫黄酸化物）","大気汚染物質：一酸化炭素・二酸化硫黄・二酸化窒素・光化学オキシダント・浮遊粒子状物質","室内空気：建材などの化学物質で<b>シックハウス症候群</b>","<b>温室効果ガス</b>→地球温暖化→熱中症・感染症の拡大、豪雨災害","<b>酸性雨</b>：硫黄酸化物・窒素酸化物が雨に溶ける","紫外線：ビタミンDをつくるが過剰で皮膚がん・<b>白内障</b>。<b>オゾン層</b>を<b>フロン</b>が破壊"],
+"4-2":["<b>水俣病</b>：産業排水のメチル水銀が<b>生物濃縮</b>","<b>富栄養化</b>：生活排水で窒素・リンが増える→アオコ・赤潮・悪臭・魚の大量死","水質汚濁防止法で産業排水による汚濁は改善","土壌汚染は大気汚染・水質汚濁とつながる。農作物や地下水を通して健康被害","<b>イタイイタイ病</b>：神通川上流の鉱山のカドミウム→腎臓障害・骨がもろく","工場跡地：六価クロム・トリクロロエチレン。原発事故後は放射性物質→<b>除染</b>"],
+"4-3":["対策の順：汚染物質を生じさせない→排出前に処理→汚染を取り除く・人を遠ざける（注意報）","<b>環境基本法</b>→<b>環境基準</b>（目標）、個別法の<b>排出基準</b>、監視体制","<b>環境アセスメント制度</b>：大規模開発の影響を事前評価","エコマーク＝情報的手法、レジ袋有料化＝経済的手法","<b>産業廃棄物</b>：年間数億トン、出した事業者が処理。不法投棄が問題に","アスベスト→肺がん・中皮腫。<b>四大公害病</b>：水俣病・新潟水俣病・四日市喘息・イタイイタイ病"],
+"4-4":["上水道：水源→<b>浄水場</b>→家庭。普及率ほぼ100%。水源が汚れると異臭味や<b>トリハロメタン</b>","下水道：生活排水→下水処理施設。ない地域は<b>合併処理浄化槽</b>","清潔な水とトイレで感染症から守られている（世界ではまだ多くの子が死亡）","家庭ごみ＝<b>一般廃棄物</b>（市区町村が処理）、1人1日約1kg、約8割を焼却","<b>3R</b>：リデュース（減らす）・リユース（再使用）・リサイクル（再生利用）","<b>食品ロス</b>、<b>マイクロプラスチック</b>（5mm以下）"],
+"4-5":["食品は安全（食べても健康に悪影響なし）であることが大切。食経験で選別してきた","食中毒の原因：細菌・ウイルス・自然毒・化学物質・寄生虫","<b>毒素型</b>：ブドウ球菌・ボツリヌス菌／<b>感染型</b>：サルモネラ・腸管出血性大腸菌・カンピロバクター","発生件数最多は<b>魚介類</b>。症状は嘔吐・腹痛・下痢・発熱","<b>食物アレルギー</b>：過剰な免疫反応。血圧低下・呼吸困難も","農薬の基準＝<b>農林水産省</b>、食品添加物の許可＝<b>厚生労働省</b>。輸入食品は検疫で管理"],
+"4-6":["<b>食品安全基本法</b>、中心は<b>食品安全委員会</b>（内閣府、独立）","リスク評価（食品安全委員会）→リスク管理（厚労省・農水省・消費者庁）→リスクコミュニケーション","食品衛生監視員：<b>保健所</b>（店や工場を監視・検査）と<b>検疫所</b>（輸入食品）","<b>食品衛生法</b>の基準、<b>HACCP</b>に沿った衛生管理","<b>食品表示法</b>：名称・原材料・添加物・アレルギー・期限・栄養成分など","食品を安全にする5つの鍵：清潔・分ける・加熱・温度・安全な水と原材料"],
+"4-7":["<b>保健行政</b>：国や地方自治体が公共の責任で健康を支える。個人ではできないことがあるから","種類：一般保健・産業保健・学校保健・環境保健","一次予防（予防接種・生活習慣）／二次予防（健康診査で早期発見）／三次予防（リハビリで社会復帰）","<b>保健センター</b>＝市町村、身近な健診・健康教育／<b>保健所</b>＝主に都道府県、飲食店監視・感染症対策","保健サービス：健康診査・健康教育・予防接種・健康相談","広報紙・ポスター・リーフレット・HP。行政の情報は信頼性が高い"],
+"4-8":["<b>医療保険</b>：保険料を出し合い、保険証で窓口は一部負担。社会保険の1つ","<b>国民皆保険</b>は1961年。民間保険は任意","<b>病院</b>＝20床以上、<b>診療所</b>＝19床以下。連携して紹介し合う","<b>特定機能病院</b>（高度医療）、<b>地域医療支援病院</b>（地域の中核）","<b>かかりつけ医</b>（家庭医）、<b>セカンド・オピニオン</b>","<b>インフォームド・コンセント</b>。受診前に症状・病歴・薬・不安をメモ"]
+};
+
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let known=new Set(ls.get('hk_known',[]));
+let unit=ls.get('hk_unit','all'),mode='card',onlyNg=false,order=[],pos=0,shown=false,oxRes=null,oxScore=[0,0];
+const view=document.getElementById('view'),chips=document.getElementById('chips'),ring=document.getElementById('ring');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={"layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/>", "circle-check-big": "<path d=\"M21.801 10A10 10 0 1 1 17 3.335\"/><path d=\"m9 11 3 3L22 4\"/>", "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>"};
+const icons=()=>document.querySelectorAll('i[data-lucide]').forEach(el=>{const p=IC[el.dataset.lucide];if(!p)return;el.outerHTML=`<svg class="lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`});
+const inU=u=>unit==='all'||u===unit;
+const cnt=u=>{let t=0,k=0;C.forEach((c,i)=>{if(u==='all'||c[0]===u){t++;if(known.has(i))k++}});return[k,t]};
+function renderRing(){const[k,t]=cnt(unit),r=40,L=2*Math.PI*r,p=t?k/t:0;
+ ring.innerHTML=`<svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="8"/><circle cx="46" cy="46" r="${r}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${L*p} ${L}" style="transition:stroke-dasharray .4s"/></svg><b>${k}<small>/ ${t} 覚えた</small></b>`}
+function renderChips(){chips.innerHTML=[['all','全範囲','全部'],...Object.keys(U).map(k=>[k,k,U[k]])].map(([k,n,l])=>{const[a,t]=cnt(k);return`<button class="chip" data-u="${k}" aria-pressed="${k===unit}"><span>${esc(n)} ・ ${a}/${t}</span><strong>${esc(l)}</strong><i style="width:${t?a/t*100:0}%"></i></button>`}).join('');
+ chips.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+function refresh(){renderRing();renderChips()}
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;unit=b.dataset.u;ls.set('hk_unit',unit);refresh();build();};
+const tabs=[...document.querySelectorAll('.seg button')];
+function setMode(m){mode=m;tabs.forEach(x=>x.setAttribute('aria-selected',x.dataset.m===m));build()}
+tabs.forEach(t=>t.onclick=()=>setMode(t.dataset.m));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){pos=0;shown=false;oxRes=null;oxScore=[0,0];
+ if(mode==='card'){order=C.map((c,i)=>i).filter(i=>inU(C[i][0])&&(!onlyNg||!known.has(i)));if(ls.get('hk_shuf',true))shuffle(order);}
+ if(mode==='ox'){order=shuffle(OX.map((c,i)=>i).filter(i=>inU(OX[i][0])));}
+ render();}
+function flip(){shown=!shown;document.getElementById('cd')?.classList.toggle('on',shown)}
+function mark(i,ok){ok?known.add(i):known.delete(i);ls.set('hk_known',[...known]);pos++;shown=false;refresh();render()}
+function render(){
+ if(mode==='note'){const ks=Object.keys(U).filter(inU);view.innerHTML=`<div class="notes">${ks.map(k=>`<div class="note"><h3>${k} ${esc(U[k])}</h3><ul>${N[k].map(x=>`<li>${x}</li>`).join('')}</ul><button class="b sm" data-go="${k}"><i data-lucide="layers"></i>この単元を練習</button></div>`).join('')}</div>`;
+  view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{unit=b.dataset.go;ls.set('hk_unit',unit);refresh();setMode('card');scrollTo({top:0,behavior:'smooth'})});icons();return;}
+ if(mode==='card'){
+  const[kn,tot]=cnt(unit);
+  const head=`<div class="meta"><span>${order.length?`${Math.min(pos+1,order.length)} 枚目 / ${order.length} 枚`:''}</span><span>覚えた ${kn} / ${tot}</span></div><div class="bar"><i style="width:${order.length?Math.min(pos,order.length)/order.length*100:0}%"></i></div>`;
+  const opts=`<div class="opts"><label class="sw"><input type="checkbox" id="ng" ${onlyNg?'checked':''}>まだ覚えてないのだけ</label><label class="sw"><input type="checkbox" id="sh" ${ls.get('hk_shuf',true)?'checked':''}>シャッフル</label><button class="b sm" id="rs"><i data-lucide="rotate-ccw"></i>覚えたをリセット</button><span class="keys"><kbd>Space</kbd> めくる <kbd>↑</kbd> 覚えた <kbd>↓</kbd> もう一回 <kbd>←</kbd><kbd>→</kbd> 前・次</span></div>`;
+  if(pos>=order.length){view.innerHTML=`<div class="scene">${head}<div class="face done"><div class="big">${order.length?'おつかれ！':'全部覚えた！'}</div><p>${order.length?'このセットは一周しました。「まだ覚えてないのだけ」でもう一周しよう。':'この範囲は全部「覚えた」になっています。'}</p><button class="b ok" id="again"><i data-lucide="repeat"></i>もう一周</button></div>${opts}</div>`;}
+  else{const i=order[pos],c=C[i],tag=`<div class="tagrow"><span class="unit">${c[0]} ${esc(U[c[0]])}</span>${known.has(i)?'<span class="badge"><i data-lucide="check"></i>覚えた</span>':''}</div>`;
+  view.innerHTML=`<div class="scene">${head}<div class="flip${shown?' on':''}" id="cd" role="button" tabindex="0" aria-label="カードをめくる">
+  <div class="face front">${tag}<div class="q">${esc(c[1])}</div><div class="hint"><i data-lucide="hand"></i>タップでめくる</div></div>
+  <div class="face back">${tag}<div class="qs">${esc(c[1])}</div><div class="a ${c[3]?'long':''}">${esc(c[2])}</div></div></div>
+  <div class="btns"><button class="b" id="pv"><i data-lucide="chevron-left"></i>前へ</button><button class="b ng" id="ngb"><i data-lucide="rotate-ccw"></i>もう一回</button><button class="b ok" id="okb"><i data-lucide="check"></i>覚えた</button><button class="b" id="nxb">次へ<i data-lucide="chevron-right"></i></button></div>${opts}</div>`;
+  const cd=document.getElementById('cd');cd.onclick=flip;cd.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();flip()}};
+  document.getElementById('pv').onclick=()=>{if(pos>0){pos--;shown=false;render()}};
+  document.getElementById('okb').onclick=()=>mark(i,true);
+  document.getElementById('ngb').onclick=()=>mark(i,false);
+  document.getElementById('nxb').onclick=()=>{pos++;shown=false;render()};}
+  const ag=document.getElementById('again');if(ag)ag.onclick=build;
+  document.getElementById('ng').onchange=e=>{onlyNg=e.target.checked;build()};
+  document.getElementById('sh').onchange=e=>{ls.set('hk_shuf',e.target.checked);build()};
+  const rs=document.getElementById('rs');rs.onclick=()=>{if(rs.dataset.c){known=new Set([...known].filter(i=>!inU(C[i][0])));ls.set('hk_known',[...known]);refresh();build()}else{rs.dataset.c=1;rs.classList.add('warn');rs.lastChild.textContent='本当にリセット？もう一回押す'}};
+  icons();return;}
+ if(mode==='ox'){
+  if(!order.length){view.innerHTML=`<div class="face done"><p>この単元には○×問題がありません。「全範囲」か他の単元を選んでね。</p></div>`;return;}
+  const head=`<div class="meta"><span>${Math.min(pos+1,order.length)} 問目 / ${order.length} 問</span><span>正解 ${oxScore[0]} / ${oxScore[1]}</span></div><div class="bar"><i style="width:${pos/order.length*100}%"></i></div>`;
+  if(pos>=order.length){view.innerHTML=`<div class="scene">${head}<div class="face done"><div class="big">${oxScore[0]} / ${oxScore[1]}</div><p>${oxScore[0]===oxScore[1]?'満点！':'間違えたのは「要点」で確認しよう。'}</p><button class="b ok" id="again"><i data-lucide="repeat"></i>もう一回</button></div></div>`;document.getElementById('again').onclick=build;icons();return;}
+  const o=OX[order[pos]];
+  view.innerHTML=`<div class="scene">${head}<div class="face ${oxRes===null?'':oxRes?'y':'n'}"><div class="tagrow"><span class="unit">${o[0]} ${esc(U[o[0]])}</span></div><div class="q">${esc(o[1])}</div>${oxRes===null?'':`<div><div class="res ${oxRes?'y':'n'}"><i data-lucide="${oxRes?'circle-check':'circle-x'}"></i>${oxRes?'正解！':'ざんねん'}</div><div class="exp">答えは ${o[2]?'○':'×'}${o[3]?'：'+esc(o[3]):''}</div></div>`}</div>
+  ${oxRes===null?`<div class="ox"><button id="o" aria-label="まる">○</button><button id="x" aria-label="ばつ">×</button></div>`:`<div class="btns" style="grid-template-columns:1fr"><button class="b ok" id="nx">次へ<i data-lucide="chevron-right"></i></button></div>`}</div>`;
+  if(oxRes===null){const ans=v=>{oxRes=(v===o[2]);oxScore[1]++;if(oxRes)oxScore[0]++;render()};document.getElementById('o').onclick=()=>ans(true);document.getElementById('x').onclick=()=>ans(false);}
+  else document.getElementById('nx').onclick=()=>{pos++;oxRes=null;render()};
+  icons();
+ }}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ if(mode==='card'){if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('nxb')?.click()}else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('pv')?.click()}else if(e.key==='ArrowUp'){e.preventDefault();document.getElementById('okb')?.click()}else if(e.key==='ArrowDown'){e.preventDefault();document.getElementById('ngb')?.click()}}
+ else if(mode==='ox'){if(e.key==='o'||e.key==='1')document.getElementById('o')?.click();else if(e.key==='x'||e.key==='2')document.getElementById('x')?.click();else if(e.key==='Enter'||e.key==='ArrowRight')document.getElementById('nx')?.click()}});
+if(unit!=='all'&&!(unit in U))unit='all';
+refresh();build();icons();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body></html>
