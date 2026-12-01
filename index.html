@@ -63,7 +63,7 @@ main.band{padding-block:22px 40px}
 .a{font-size:clamp(22px,3vw,30px);color:var(--c);font-weight:900;line-height:1.4;margin:auto 0}
 .a.long{font-size:18px;font-weight:700;line-height:1.75}
 .hint{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:14px}
-.btns{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:14px}
+.btns{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-top:14px}
 .b{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;border-radius:12px;min-height:50px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;transition:background .15s,border-color .15s}
 .b:hover{border-color:var(--g);background:var(--g2)}
 .b.ok{background:var(--g);border-color:var(--g);color:#fff}
@@ -84,7 +84,7 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--line);border-bottom-width
 .ox button{font-size:34px;font-weight:900;min-height:72px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;transition:transform .1s,border-color .15s}
 .ox button:hover{border-color:var(--g)}
 .ox button:active{transform:scale(.97)}
-.face.y{border-color:var(--ok)}.face.n{border-color:var(--c)}
+.face.y,.face.kn{border-color:var(--ok)}.face.n{border-color:var(--c)}
 .res{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px}
 .res svg.lucide{width:26px;height:26px}
 .res.y{color:var(--ok)}.res.n{color:var(--c)}
@@ -348,24 +348,22 @@ function build(){pos=0;shown=false;oxRes=null;oxScore=[0,0];
  if(mode==='ox'){order=shuffle(OX.map((c,i)=>i).filter(i=>inU(OX[i][0])));}
  render();}
 function flip(){shown=!shown;document.getElementById('cd')?.classList.toggle('on',shown)}
-function mark(i,ok){ok?known.add(i):known.delete(i);ls.set('hk_known',[...known]);if(!ok)order.splice(Math.min(pos+4,order.length),0,i);pos++;shown=false;refresh();render()}
 function render(){
  if(mode==='note'){const ks=Object.keys(U).filter(inU);view.innerHTML=`<div class="notes">${ks.map(k=>`<div class="note"><h3>${k} ${esc(U[k])}</h3><ul>${N[k].map(x=>`<li>${x}</li>`).join('')}</ul><button class="b sm" data-go="${k}"><i data-lucide="layers"></i>この単元を練習</button></div>`).join('')}</div>`;
   view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{unit=b.dataset.go;ls.set('hk_unit',unit);refresh();setMode('card');scrollTo({top:0,behavior:'smooth'})});icons();return;}
  if(mode==='card'){
   const[kn,tot]=cnt(unit);
   const head=`<div class="meta"><span>${order.length?`${Math.min(pos+1,order.length)} 枚目 / ${order.length} 枚`:''}</span><span>覚えた ${kn} / ${tot}</span></div><div class="bar"><i style="width:${order.length?Math.min(pos,order.length)/order.length*100:0}%"></i></div>`;
-  const opts=`<div class="opts"><label class="sw"><input type="checkbox" id="ng" ${onlyNg?'checked':''}>まだ覚えてないのだけ</label><label class="sw"><input type="checkbox" id="sh" ${ls.get('hk_shuf',true)?'checked':''}>シャッフル</label><button class="b sm" id="rs"><i data-lucide="rotate-ccw"></i>覚えたをリセット</button><span class="keys"><kbd>Space</kbd> めくる <kbd>↑</kbd> 覚えた <kbd>↓</kbd> もう一回 <kbd>←</kbd><kbd>→</kbd> 前・次</span></div>`;
+  const opts=`<div class="opts"><label class="sw"><input type="checkbox" id="ng" ${onlyNg?'checked':''}>まだ覚えてないのだけ</label><label class="sw"><input type="checkbox" id="sh" ${ls.get('hk_shuf',true)?'checked':''}>シャッフル</label><button class="b sm" id="rs"><i data-lucide="rotate-ccw"></i>覚えたをリセット</button><span class="keys"><kbd>Space</kbd> めくる <kbd>↑</kbd> 覚えた／戻す <kbd>←</kbd><kbd>→</kbd> 前・次</span></div>`;
   if(pos>=order.length){view.innerHTML=`<div class="scene">${head}<div class="face done"><div class="big">${order.length?'おつかれ！':'全部覚えた！'}</div><p>${order.length?'このセットは一周しました。「まだ覚えてないのだけ」でもう一周しよう。':'この範囲は全部「覚えた」になっています。'}</p><button class="b ok" id="again"><i data-lucide="repeat"></i>もう一周</button></div>${opts}</div>`;}
   else{const i=order[pos],c=C[i],tag=`<div class="tagrow"><span class="unit">${c[0]} ${esc(U[c[0]])}</span>${known.has(i)?'<span class="badge"><i data-lucide="check"></i>覚えた</span>':''}</div>`;
   view.innerHTML=`<div class="scene">${head}<div class="flip${shown?' on':''}" id="cd" role="button" tabindex="0" aria-label="カードをめくる">
-  <div class="face front">${tag}<div class="q">${esc(c[1])}</div><div class="hint"><i data-lucide="hand"></i>タップでめくる</div></div>
-  <div class="face back">${tag}<div class="qs">${esc(c[1])}</div><div class="a ${c[3]?'long':''}">${esc(c[2])}</div></div></div>
-  <div class="btns"><button class="b" id="pv"><i data-lucide="chevron-left"></i>前へ</button><button class="b ng" id="ngb"><i data-lucide="rotate-ccw"></i>もう一回</button><button class="b ok" id="okb"><i data-lucide="check"></i>覚えた</button><button class="b" id="nxb">次へ<i data-lucide="chevron-right"></i></button></div>${opts}</div>`;
+  <div class="face front${known.has(i)?' kn':''}">${tag}<div class="q">${esc(c[1])}</div><div class="hint"><i data-lucide="hand"></i>タップでめくる</div></div>
+  <div class="face back${known.has(i)?' kn':''}">${tag}<div class="qs">${esc(c[1])}</div><div class="a ${c[3]?'long':''}">${esc(c[2])}</div></div></div>
+  <div class="btns"><button class="b" id="pv"><i data-lucide="chevron-left"></i>前へ</button>${known.has(i)?'<button class="b ng" id="tg"><i data-lucide="rotate-ccw"></i>覚えてないに戻す</button>':'<button class="b ok" id="tg"><i data-lucide="check"></i>覚えた</button>'}<button class="b" id="nxb">次へ<i data-lucide="chevron-right"></i></button></div>${opts}</div>`;
   const cd=document.getElementById('cd');cd.onclick=flip;cd.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();flip()}};
   document.getElementById('pv').onclick=()=>{if(pos>0){pos--;shown=false;render()}};
-  document.getElementById('okb').onclick=()=>mark(i,true);
-  document.getElementById('ngb').onclick=()=>mark(i,false);
+  document.getElementById('tg').onclick=()=>{if(known.has(i)){known.delete(i);ls.set('hk_known',[...known]);refresh();render()}else{known.add(i);ls.set('hk_known',[...known]);pos++;shown=false;refresh();render()}};
   document.getElementById('nxb').onclick=()=>{pos++;shown=false;render()};}
   const ag=document.getElementById('again');if(ag)ag.onclick=build;
   document.getElementById('ng').onchange=e=>{onlyNg=e.target.checked;build()};
@@ -384,7 +382,7 @@ function render(){
   icons();
  }}
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
- if(mode==='card'){if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('nxb')?.click()}else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('pv')?.click()}else if(e.key==='ArrowUp'){e.preventDefault();document.getElementById('okb')?.click()}else if(e.key==='ArrowDown'){e.preventDefault();document.getElementById('ngb')?.click()}}
+ if(mode==='card'){if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('nxb')?.click()}else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('pv')?.click()}else if(e.key==='ArrowUp'){e.preventDefault();document.getElementById('tg')?.click()}}
  else if(mode==='ox'){if(e.key==='o'||e.key==='1')document.getElementById('o')?.click();else if(e.key==='x'||e.key==='2')document.getElementById('x')?.click();else if(e.key==='Enter'||e.key==='ArrowRight')document.getElementById('nx')?.click()}});
 if(unit!=='all'&&!(unit in U))unit='all';
 refresh();build();icons();
