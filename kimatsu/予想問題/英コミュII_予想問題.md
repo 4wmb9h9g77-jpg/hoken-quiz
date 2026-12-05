@@ -1,3 +1,9 @@
+---
+layout: kimatsu
+title: 英コミュII 予想問題
+subject: 英コミュII
+kind: 予想問題
+---
 # 英語コミュニケーションII 2学期期末 予想問題（中間の形式に合わせて作成）
 
 範囲：Enrich Learning Unit 7「Who should we celebrate on our money?」・Unit 8「How can we find out if news is real or fake?」（Listening 除く）／Realise Japan Unit 9「Cultural Pitfalls」・Unit 10「A Note of Dissent」／LEAP（中間後の小テストは 1198〜2300）／リスニングあり

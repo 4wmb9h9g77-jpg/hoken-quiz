@@ -1,3 +1,9 @@
+---
+layout: kimatsu
+title: 英コミュII 練習テキスト
+subject: 英コミュII
+kind: 練習テキスト
+---
 # 英語コミュニケーションII 練習テキスト（テーマ語彙・設問の解き方）
 
 範囲：Enrich Learning Unit 7「Who should we celebrate on our money?」・Unit 8「How can we find out if news is real or fake?」／Realise Japan Unit 9「Cultural Pitfalls」・Unit 10「A Note of Dissent」／LEAP

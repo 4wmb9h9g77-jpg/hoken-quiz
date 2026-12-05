@@ -1,3 +1,9 @@
+---
+layout: kimatsu
+title: 論理表現II 練習テキスト
+subject: 論理表現II
+kind: 練習テキスト
+---
 # 論理表現II 練習テキスト（副詞・接続詞・前置詞／主語の決定／英作文の型）
 
 範囲：Mainstream III L4・L5・L7／Grammar in Use 108・109・113〜120／入試必携英作文 1・2「主語の決定」
