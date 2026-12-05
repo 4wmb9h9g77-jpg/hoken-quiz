@@ -59,12 +59,14 @@ main.band{padding-top:8px;padding-bottom:40px}
 <p class="ttl">{{ page.title }}</p>
 {% if page.subject %}
 <nav class="rail" aria-label="科目">
-{% for s in subjects %}<a href="{{ base }}{% if page.kind == '予想問題' %}予想問題/{{ s }}_予想問題{% else %}練習テキスト/{{ s }}_練習テキスト{% endif %}.html"{% if s == page.subject %} aria-current="page"{% endif %}>{{ s }}</a>{% endfor %}
+{% for s in subjects %}<a href="{{ base }}{% if page.kind == '予想問題' and s != '英コミュII' %}予想問題/{{ s }}_予想問題{% else %}練習テキスト/{{ s }}_練習テキスト{% endif %}.html"{% if s == page.subject %} aria-current="page"{% endif %}>{{ s }}</a>{% endfor %}
 </nav>
+{% unless page.subject == '英コミュII' %}
 <nav class="seg" aria-label="種類">
 <a href="{{ base }}練習テキスト/{{ page.subject }}_練習テキスト.html"{% if page.kind == '練習テキスト' %} aria-current="page"{% endif %}>練習テキスト</a>
 <a href="{{ base }}予想問題/{{ page.subject }}_予想問題.html"{% if page.kind == '予想問題' %} aria-current="page"{% endif %}>予想問題</a>
 </nav>
+{% endunless %}
 {% endif %}
 </div></header>
 <main class="band"><div class="wrap doc">
