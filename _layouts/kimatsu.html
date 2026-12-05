@@ -68,7 +68,7 @@ main.band{padding-top:8px;padding-bottom:40px}
 {% endif %}
 </div></header>
 <main class="band"><div class="wrap doc">
-{{ content | replace: "<table", "<div class=\"tw\"><table" | replace: "</table>", "</table></div>" }}
+{{ content | replace: "<table", '<div class="tw"><table' | replace: "</table>", "</table></div>" }}
 <div class="bottom">
 <a class="home" href="{{ site.baseurl }}/">← 保健 一問一答に戻る</a>
 <a href="{{ base }}">期末対策トップ</a>
