@@ -2,6 +2,8 @@
 layout: kimatsu
 title: 2年 2学期期末 対策
 ---
+<p class="ghnav"><a href="https://4wmb9h9g77-jpg.github.io/hoken-quiz/">← 保健 一問一答（サイト）へ</a> ｜ <a href="https://4wmb9h9g77-jpg.github.io/hoken-quiz/kimatsu/">期末対策トップ（サイト）へ</a></p>
+
 # 2年 2学期期末 対策（2026年12月）
 
 使いたい人だけどうぞ。予想問題は中間の形式に合わせて作ったもので、本番に出る保証はありません。範囲は各先生の告知を必ず確認してください。
